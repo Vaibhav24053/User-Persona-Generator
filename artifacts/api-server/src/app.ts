@@ -35,6 +35,6 @@ app.use("/api", router);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "public");
-app.use(express.static(publicDir));
+app.use("/api", express.static(publicDir));
 
 export default app;

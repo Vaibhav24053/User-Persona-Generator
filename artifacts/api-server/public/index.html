@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Persona Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f13;
+      --surface: #18181f;
+      --surface2: #22222e;
+      --border: #2e2e3d;
+      --accent: #7c6af7;
+      --accent-soft: #3d3576;
+      --accent-glow: rgba(124,106,247,0.18);
+      --text: #e8e8f0;
+      --muted: #8888a8;
+      --tag-bg: #252536;
+      --green: #4ade80;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-soft);
+      color: #a89cf7;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #e0dcff 0%, #a89cf7 60%, #7c6af7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 440px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      padding: 14px 16px;
+      resize: vertical;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    textarea::placeholder { color: #55556a; }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #55556a;
+      margin-top: 8px;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+    }
+
+    button:hover:not(:disabled) { opacity: .88; }
+    button:active:not(:disabled) { transform: scale(.97); }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error-box {
+      margin-top: 24px;
+      background: rgba(248,113,113,.08);
+      border: 1px solid rgba(248,113,113,.3);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--red);
+      display: none;
+    }
+
+    /* Persona result */
+    #result {
+      width: 100%;
+      max-width: 760px;
+      margin-top: 32px;
+      display: none;
+      animation: fadeUp .4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .persona-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .persona-header {
+      padding: 28px 28px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-soft), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      letter-spacing: -1px;
+    }
+
+    .persona-meta h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .persona-meta .role-location {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: .04em;
+    }
+
+    .chip-archetype {
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-soft);
+      color: #a89cf7;
+    }
+
+    .chip-tech {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .chip-tech.high { color: var(--green); border-color: rgba(74,222,128,.3); background: rgba(74,222,128,.08); }
+    .chip-tech.medium { color: var(--amber); border-color: rgba(251,191,36,.3); background: rgba(251,191,36,.08); }
+    .chip-tech.low { color: var(--red); border-color: rgba(248,113,113,.3); background: rgba(248,113,113,.08); }
+
+    .persona-body {
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 540px) {
+      .persona-body { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .list-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-items li {
+      display: flex;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .list-items li::before {
+      content: attr(data-dot);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .goals li::before { color: var(--green); }
+    .frustrations li::before { color: var(--red); }
+    .behaviours li::before { color: var(--accent); }
+
+    .quote-section {
+      grid-column: 1 / -1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+
+    .quote-section .section-title { margin-bottom: 8px; }
+
+    .quote-text {
+      font-size: 15px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .raw-json-toggle {
+      border-top: 1px solid var(--border);
+      padding: 16px 28px;
+    }
+
+    summary {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: .04em;
+    }
+
+    summary:hover { color: var(--text); }
+
+    pre {
+      margin-top: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: 12px;
+      color: #9999b8;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">✦ Powered by GPT-4o</div>
+  <h1>User Persona Generator</h1>
+  <p>Paste raw interview notes and get a structured UX persona in seconds.</p>
+</header>
+
+<div class="card">
+  <label for="notes">Interview Notes</label>
+  <textarea
+    id="notes"
+    placeholder="Paste your raw interview transcript, notes, or observations here…&#10;&#10;e.g. "Sarah is 34, works as a product manager at a mid-size SaaS company. She mentioned she's constantly juggling multiple tools and wishes there was one place to see everything. She said 'I spend more time copying data between apps than actually doing my job.' She's comfortable with tech but gets frustrated when tools change their UI without warning…""
+  ></textarea>
+  <p class="hint">Tip: the more detail you provide, the richer the persona.</p>
+  <div class="actions">
+    <button id="generateBtn" onclick="generate()">
+      <div class="spinner" id="spinner"></div>
+      <span id="btnText">Generate Persona</span>
+    </button>
+  </div>
+  <div class="error-box" id="errorBox"></div>
+</div>
+
+<div id="result">
+  <div class="persona-card">
+    <div class="persona-header">
+      <div class="avatar" id="avatar"></div>
+      <div class="persona-meta">
+        <h2 id="pName"></h2>
+        <div class="role-location" id="pRoleLocation"></div>
+        <div class="chips">
+          <span class="chip chip-archetype" id="pArchetype"></span>
+          <span class="chip chip-tech" id="pTechComfort"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-body">
+      <div>
+        <div class="section-title">Goals</div>
+        <ul class="list-items goals" id="pGoals"></ul>
+      </div>
+      <div>
+        <div class="section-title">Frustrations</div>
+        <ul class="list-items frustrations" id="pFrustrations"></ul>
+      </div>
+      <div>
+        <div class="section-title">Behaviours</div>
+        <ul class="list-items behaviours" id="pBehaviours"></ul>
+      </div>
+      <div class="quote-section">
+        <div class="section-title">Memorable Quote</div>
+        <div class="quote-text" id="pQuote"></div>
+      </div>
+    </div>
+
+    <details class="raw-json-toggle">
+      <summary>View raw JSON</summary>
+      <pre id="pRaw"></pre>
+    </details>
+  </div>
+</div>
+
+<script>
+  async function generate() {
+    const notes = document.getElementById('notes').value.trim();
+    const btn = document.getElementById('generateBtn');
+    const spinner = document.getElementById('spinner');
+    const btnText = document.getElementById('btnText');
+    const errorBox = document.getElementById('errorBox');
+    const result = document.getElementById('result');
+
+    errorBox.style.display = 'none';
+    result.style.display = 'none';
+
+    if (!notes) {
+      showError('Please paste some interview notes first.');
+      return;
+    }
+
+    btn.disabled = true;
+    spinner.style.display = 'block';
+    btnText.textContent = 'Generating…';
+
+    try {
+      const res = await fetch('/api/persona', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ notes }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        showError(data.error || 'Something went wrong. Please try again.');
+        return;
+      }
+
+      renderPersona(data);
+    } catch (err) {
+      showError('Network error — please check your connection and try again.');
+    } finally {
+      btn.disabled = false;
+      spinner.style.display = 'none';
+      btnText.textContent = 'Generate Persona';
+    }
+  }
+
+  function showError(msg) {
+    const box = document.getElementById('errorBox');
+    box.textContent = '⚠ ' + msg;
+    box.style.display = 'block';
+  }
+
+  function renderPersona(p) {
+    const initials = (p.name || '?')
+      .split(' ')
+      .map(w => w[0])
+      .slice(0, 2)
+      .join('');
+
+    document.getElementById('avatar').textContent = initials;
+    document.getElementById('pName').textContent = `${p.name}, ${p.age}`;
+    document.getElementById('pRoleLocation').textContent = `${p.role} · ${p.location}`;
+    document.getElementById('pArchetype').textContent = p.archetype;
+
+    const techEl = document.getElementById('pTechComfort');
+    techEl.textContent = `Tech: ${p.tech_comfort}`;
+    techEl.className = 'chip chip-tech ' + (p.tech_comfort || '').toLowerCase();
+
+    const renderList = (id, items, dot) => {
+      const ul = document.getElementById(id);
+      ul.innerHTML = (items || []).map(item =>
+        `<li data-dot="${dot}">${item}</li>`
+      ).join('');
+    };
+
+    renderList('pGoals', p.goals, '✓');
+    renderList('pFrustrations', p.frustrations, '✕');
+    renderList('pBehaviours', p.behaviours, '→');
+
+    document.getElementById('pQuote').textContent = `"${p.memorable_quote}"`;
+    document.getElementById('pRaw').textContent = JSON.stringify(p, null, 2);
+
+    const result = document.getElementById('result');
+    result.style.display = 'block';
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('notes').addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') generate();
+  });
+</script>
+</body>
+</html>

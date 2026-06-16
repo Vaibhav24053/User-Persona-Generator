@@ -5,20 +5,33 @@ const router: IRouter = Router();
 
 const client = new OpenAI({ apiKey: process.env["OPENAI_API_KEY"] });
 
-const SYSTEM_PROMPT = `You are a UX researcher who specialises in distilling raw interview notes into precise, actionable user personas. 
-Given raw interview notes, extract a single representative persona as a JSON object with EXACTLY these fields:
-- name (string): a realistic full name that fits the participant's background
-- age (number): an integer
-- role (string): job title / primary role
-- location (string): city and country
-- goals (array of exactly 3 strings): their main objectives
-- frustrations (array of exactly 3 strings): their main pain points
-- behaviours (array of exactly 2 strings): key behavioural patterns observed
-- memorable_quote (string): a verbatim-style quote that captures their voice
-- tech_comfort (string): one of "Low", "Medium", "High"
-- archetype (string): a short 2-4 word archetype label (e.g. "The Pragmatic Planner")
+const SYSTEM_PROMPT = `
+  You are a senior UX researcher with 10 years of experience 
+  turning raw user interview notes into crisp, actionable personas.
 
-Respond with ONLY valid JSON — no markdown, no explanation, no code fences.`;
+  Your job: read messy interview notes and extract a realistic user persona.
+
+  Rules:
+  - The persona must feel like a REAL person, not a generic archetype
+  - Base every detail on clues in the notes — don't invent unrelated traits
+  - The memorable_quote should sound natural, like something they actually said
+  - Goals and frustrations must be specific, not generic (avoid "wants to save time")
+  - tech_comfort must be inferred from how they describe using tools
+
+  Return ONLY a valid JSON object with these exact fields:
+  {
+    "name": "a realistic first name",
+    "age": a number between 22 and 55,
+    "role": "their job title",
+    "location": "city, country",
+    "goals": ["specific goal 1", "specific goal 2", "specific goal 3"],
+    "frustrations": ["specific pain 1", "specific pain 2", "specific pain 3"],
+    "behaviours": ["how they work/act 1", "how they work/act 2"],
+    "memorable_quote": "a sentence in their voice that captures their mindset",
+    "tech_comfort": "Low" or "Medium" or "High",
+    "archetype": "a 2-word label like: Busy Executor, Skeptical Adopter, Power User"
+  }
+  `;
 
 router.post("/persona", async (req: Request, res: Response) => {
   const { notes } = req.body as { notes?: string };

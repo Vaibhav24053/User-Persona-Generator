@@ -39,9 +39,100 @@
       padding: 48px 20px 80px;
     }
 
+    /* ── Password gate ─────────────────────────────── */
+    #gate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      width: 100%;
+    }
+
+    .gate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    .lock-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .gate-card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .gate-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .password-input {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color .2s;
+      margin-bottom: 12px;
+    }
+
+    .password-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .gate-error {
+      font-size: 12px;
+      color: var(--red);
+      margin-bottom: 12px;
+      min-height: 16px;
+    }
+
+    /* ── Shared button ─────────────────────────────── */
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+      width: 100%;
+    }
+
+    button:hover:not(:disabled) { opacity: .88; }
+    button:active:not(:disabled) { transform: scale(.97); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* ── Main app ──────────────────────────────────── */
+    #app { display: none; width: 100%; align-items: center; flex-direction: column; }
+
     header {
       text-align: center;
       margin-bottom: 40px;
+      width: 100%;
     }
 
     .badge {
@@ -71,13 +162,26 @@
       margin-bottom: 10px;
     }
 
-    header p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 440px;
-      margin: 0 auto;
-      line-height: 1.6;
+    header p { color: var(--muted); font-size: 15px; max-width: 440px; margin: 0 auto; line-height: 1.6; }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      max-width: 760px;
+      margin-bottom: 12px;
     }
+
+    .logout-btn {
+      width: auto;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 14px;
+    }
+
+    .logout-btn:hover { color: var(--text); border-color: var(--muted); }
 
     .card {
       background: var(--surface);
@@ -115,51 +219,16 @@
     }
 
     textarea::placeholder { color: #55556a; }
+    textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
-    textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
+    .hint { font-size: 12px; color: #55556a; margin-top: 8px; }
 
-    .hint {
-      font-size: 12px;
-      color: #55556a;
-      margin-top: 8px;
-    }
+    .actions { margin-top: 20px; display: flex; justify-content: flex-end; }
 
-    .actions {
-      margin-top: 20px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    button {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 12px 24px;
-      cursor: pointer;
-      transition: opacity .15s, transform .1s;
-    }
-
-    button:hover:not(:disabled) { opacity: .88; }
-    button:active:not(:disabled) { transform: scale(.97); }
-
-    button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
+    .generate-btn { width: auto; }
 
     .spinner {
-      width: 16px;
-      height: 16px;
+      width: 16px; height: 16px;
       border: 2px solid rgba(255,255,255,.3);
       border-top-color: #fff;
       border-radius: 50%;
@@ -180,252 +249,198 @@
       display: none;
     }
 
-    /* Persona result */
-    #result {
-      width: 100%;
-      max-width: 760px;
-      margin-top: 32px;
-      display: none;
-      animation: fadeUp .4s ease both;
-    }
+    /* ── Persona result ────────────────────────────── */
+    #result { width: 100%; max-width: 760px; margin-top: 32px; display: none; animation: fadeUp .4s ease both; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .persona-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
+    .persona-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 
-    .persona-header {
-      padding: 28px 28px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+    .persona-header { padding: 28px 28px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 20px; }
 
     .avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
+      width: 64px; height: 64px; border-radius: 50%;
       background: linear-gradient(135deg, var(--accent-soft), var(--accent));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-      letter-spacing: -1px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 700; color: #fff; flex-shrink: 0; letter-spacing: -1px;
     }
 
-    .persona-meta h2 {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
+    .persona-meta h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .persona-meta .role-location { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 
-    .persona-meta .role-location {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; letter-spacing: .04em; }
+    .chip-archetype { background: var(--accent-glow); border: 1px solid var(--accent-soft); color: #a89cf7; }
+    .chip-tech { background: var(--tag-bg); border: 1px solid var(--border); color: var(--muted); }
+    .chip-tech.high   { color: var(--green); border-color: rgba(74,222,128,.3);  background: rgba(74,222,128,.08); }
+    .chip-tech.medium { color: var(--amber); border-color: rgba(251,191,36,.3);  background: rgba(251,191,36,.08); }
+    .chip-tech.low    { color: var(--red);   border-color: rgba(248,113,113,.3); background: rgba(248,113,113,.08); }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .persona-body { padding: 24px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 540px) { .persona-body { grid-template-columns: 1fr; } }
 
-    .chip {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 100px;
-      letter-spacing: .04em;
-    }
+    .section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; }
 
-    .chip-archetype {
-      background: var(--accent-glow);
-      border: 1px solid var(--accent-soft);
-      color: #a89cf7;
-    }
-
-    .chip-tech {
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .chip-tech.high { color: var(--green); border-color: rgba(74,222,128,.3); background: rgba(74,222,128,.08); }
-    .chip-tech.medium { color: var(--amber); border-color: rgba(251,191,36,.3); background: rgba(251,191,36,.08); }
-    .chip-tech.low { color: var(--red); border-color: rgba(248,113,113,.3); background: rgba(248,113,113,.08); }
-
-    .persona-body {
-      padding: 24px 28px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    @media (max-width: 540px) {
-      .persona-body { grid-template-columns: 1fr; }
-    }
-
-    .section-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .list-items {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .list-items li {
-      display: flex;
-      gap: 10px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--text);
-    }
-
-    .list-items li::before {
-      content: attr(data-dot);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .goals li::before { color: var(--green); }
+    .list-items { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .list-items li { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+    .list-items li::before { content: attr(data-dot); flex-shrink: 0; margin-top: 2px; }
+    .goals li::before        { color: var(--green); }
     .frustrations li::before { color: var(--red); }
-    .behaviours li::before { color: var(--accent); }
+    .behaviours li::before   { color: var(--accent); }
 
-    .quote-section {
-      grid-column: 1 / -1;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius-sm);
-      padding: 18px 20px;
-    }
-
+    .quote-section { grid-column: 1 / -1; background: var(--surface2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: 18px 20px; }
     .quote-section .section-title { margin-bottom: 8px; }
+    .quote-text { font-size: 15px; font-style: italic; color: var(--text); line-height: 1.65; }
 
-    .quote-text {
-      font-size: 15px;
-      font-style: italic;
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    .raw-json-toggle {
-      border-top: 1px solid var(--border);
-      padding: 16px 28px;
-    }
-
-    summary {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-      letter-spacing: .04em;
-    }
-
+    .raw-json-toggle { border-top: 1px solid var(--border); padding: 16px 28px; }
+    summary { font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; user-select: none; letter-spacing: .04em; }
     summary:hover { color: var(--text); }
-
-    pre {
-      margin-top: 14px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      font-size: 12px;
-      color: #9999b8;
-      white-space: pre-wrap;
-      word-break: break-all;
-      overflow-x: auto;
-      line-height: 1.7;
-    }
+    pre { margin-top: 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; font-size: 12px; color: #9999b8; white-space: pre-wrap; word-break: break-all; overflow-x: auto; line-height: 1.7; }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="badge">✦ Powered by GPT-4o</div>
-  <h1>User Persona Generator</h1>
-  <p>Paste raw interview notes and get a structured UX persona in seconds.</p>
-</header>
-
-<div class="card">
-  <label for="notes">Interview Notes</label>
-  <textarea
-    id="notes"
-    placeholder="Paste your raw interview transcript, notes, or observations here…&#10;&#10;e.g. "Sarah is 34, works as a product manager at a mid-size SaaS company. She mentioned she's constantly juggling multiple tools and wishes there was one place to see everything. She said 'I spend more time copying data between apps than actually doing my job.' She's comfortable with tech but gets frustrated when tools change their UI without warning…""
-  ></textarea>
-  <p class="hint">Tip: the more detail you provide, the richer the persona.</p>
-  <div class="actions">
-    <button id="generateBtn" onclick="generate()">
-      <div class="spinner" id="spinner"></div>
-      <span id="btnText">Generate Persona</span>
-    </button>
+<!-- Password gate -->
+<div id="gate">
+  <div class="gate-card">
+    <div class="lock-icon">🔒</div>
+    <h2>Private Access</h2>
+    <p>This tool is password protected. Enter the password to continue.</p>
+    <input
+      class="password-input"
+      id="passwordInput"
+      type="password"
+      placeholder="Enter password"
+      autocomplete="current-password"
+    />
+    <div class="gate-error" id="gateError"></div>
+    <button onclick="submitPassword()">Unlock</button>
   </div>
-  <div class="error-box" id="errorBox"></div>
 </div>
 
-<div id="result">
-  <div class="persona-card">
-    <div class="persona-header">
-      <div class="avatar" id="avatar"></div>
-      <div class="persona-meta">
-        <h2 id="pName"></h2>
-        <div class="role-location" id="pRoleLocation"></div>
-        <div class="chips">
-          <span class="chip chip-archetype" id="pArchetype"></span>
-          <span class="chip chip-tech" id="pTechComfort"></span>
+<!-- Main app (hidden until authenticated) -->
+<div id="app">
+  <header>
+    <div class="badge">✦ Powered by GPT-4o</div>
+    <h1>User Persona Generator</h1>
+    <p>Paste raw interview notes and get a structured UX persona in seconds.</p>
+  </header>
+
+  <div class="top-bar">
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </div>
+
+  <div class="card">
+    <label for="notes">Interview Notes</label>
+    <textarea
+      id="notes"
+      placeholder="Paste your raw interview transcript, notes, or observations here…&#10;&#10;e.g. &quot;Sarah is 34, works as a product manager at a mid-size SaaS company. She mentioned she's constantly juggling multiple tools and wishes there was one place to see everything. She said 'I spend more time copying data between apps than actually doing my job.' She's comfortable with tech but gets frustrated when tools change their UI without warning…&quot;"
+    ></textarea>
+    <p class="hint">Tip: the more detail you provide, the richer the persona.</p>
+    <div class="actions">
+      <button class="generate-btn" id="generateBtn" onclick="generate()">
+        <div class="spinner" id="spinner"></div>
+        <span id="btnText">Generate Persona</span>
+      </button>
+    </div>
+    <div class="error-box" id="errorBox"></div>
+  </div>
+
+  <div id="result">
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="avatar" id="avatar"></div>
+        <div class="persona-meta">
+          <h2 id="pName"></h2>
+          <div class="role-location" id="pRoleLocation"></div>
+          <div class="chips">
+            <span class="chip chip-archetype" id="pArchetype"></span>
+            <span class="chip chip-tech" id="pTechComfort"></span>
+          </div>
         </div>
       </div>
+      <div class="persona-body">
+        <div>
+          <div class="section-title">Goals</div>
+          <ul class="list-items goals" id="pGoals"></ul>
+        </div>
+        <div>
+          <div class="section-title">Frustrations</div>
+          <ul class="list-items frustrations" id="pFrustrations"></ul>
+        </div>
+        <div>
+          <div class="section-title">Behaviours</div>
+          <ul class="list-items behaviours" id="pBehaviours"></ul>
+        </div>
+        <div class="quote-section">
+          <div class="section-title">Memorable Quote</div>
+          <div class="quote-text" id="pQuote"></div>
+        </div>
+      </div>
+      <details class="raw-json-toggle">
+        <summary>View raw JSON</summary>
+        <pre id="pRaw"></pre>
+      </details>
     </div>
-
-    <div class="persona-body">
-      <div>
-        <div class="section-title">Goals</div>
-        <ul class="list-items goals" id="pGoals"></ul>
-      </div>
-      <div>
-        <div class="section-title">Frustrations</div>
-        <ul class="list-items frustrations" id="pFrustrations"></ul>
-      </div>
-      <div>
-        <div class="section-title">Behaviours</div>
-        <ul class="list-items behaviours" id="pBehaviours"></ul>
-      </div>
-      <div class="quote-section">
-        <div class="section-title">Memorable Quote</div>
-        <div class="quote-text" id="pQuote"></div>
-      </div>
-    </div>
-
-    <details class="raw-json-toggle">
-      <summary>View raw JSON</summary>
-      <pre id="pRaw"></pre>
-    </details>
   </div>
 </div>
 
 <script>
+  // ── Auth ────────────────────────────────────────────
+  async function checkAuth() {
+    const res = await fetch('/api/persona', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ notes: '' }) });
+    // 401 = not authenticated, 400 = authenticated (empty notes error)
+    return res.status !== 401;
+  }
+
+  async function init() {
+    const authed = await checkAuth();
+    if (authed) showApp();
+  }
+
+  function showApp() {
+    document.getElementById('gate').style.display = 'none';
+    const app = document.getElementById('app');
+    app.style.display = 'flex';
+  }
+
+  async function submitPassword() {
+    const password = document.getElementById('passwordInput').value;
+    const errEl = document.getElementById('gateError');
+    errEl.textContent = '';
+
+    if (!password) { errEl.textContent = 'Please enter the password.'; return; }
+
+    const res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+    });
+
+    if (res.ok) {
+      showApp();
+    } else {
+      errEl.textContent = 'Incorrect password. Try again.';
+      document.getElementById('passwordInput').value = '';
+      document.getElementById('passwordInput').focus();
+    }
+  }
+
+  async function logout() {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    location.reload();
+  }
+
+  document.getElementById('passwordInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') submitPassword();
+  });
+
+  init();
+
+  // ── Persona generation ──────────────────────────────
   async function generate() {
     const notes = document.getElementById('notes').value.trim();
     const btn = document.getElementById('generateBtn');
@@ -437,10 +452,7 @@
     errorBox.style.display = 'none';
     result.style.display = 'none';
 
-    if (!notes) {
-      showError('Please paste some interview notes first.');
-      return;
-    }
+    if (!notes) { showError('Please paste some interview notes first.'); return; }
 
     btn.disabled = true;
     spinner.style.display = 'block';
@@ -453,15 +465,12 @@
         body: JSON.stringify({ notes }),
       });
 
+      if (res.status === 401) { location.reload(); return; }
+
       const data = await res.json();
-
-      if (!res.ok) {
-        showError(data.error || 'Something went wrong. Please try again.');
-        return;
-      }
-
+      if (!res.ok) { showError(data.error || 'Something went wrong. Please try again.'); return; }
       renderPersona(data);
-    } catch (err) {
+    } catch {
       showError('Network error — please check your connection and try again.');
     } finally {
       btn.disabled = false;
@@ -477,12 +486,7 @@
   }
 
   function renderPersona(p) {
-    const initials = (p.name || '?')
-      .split(' ')
-      .map(w => w[0])
-      .slice(0, 2)
-      .join('');
-
+    const initials = (p.name || '?').split(' ').map(w => w[0]).slice(0, 2).join('');
     document.getElementById('avatar').textContent = initials;
     document.getElementById('pName').textContent = `${p.name}, ${p.age}`;
     document.getElementById('pRoleLocation').textContent = `${p.role} · ${p.location}`;
@@ -493,10 +497,7 @@
     techEl.className = 'chip chip-tech ' + (p.tech_comfort || '').toLowerCase();
 
     const renderList = (id, items, dot) => {
-      const ul = document.getElementById(id);
-      ul.innerHTML = (items || []).map(item =>
-        `<li data-dot="${dot}">${item}</li>`
-      ).join('');
+      document.getElementById(id).innerHTML = (items || []).map(item => `<li data-dot="${dot}">${item}</li>`).join('');
     };
 
     renderList('pGoals', p.goals, '✓');
@@ -511,7 +512,7 @@
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  document.getElementById('notes').addEventListener('keydown', e => {
+  document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') generate();
   });
 </script>

@@ -1,5 +1,6 @@
 import { Router, type IRouter, type Request, type Response } from "express";
 import OpenAI from "openai";
+import { requireAuth } from "../middleware/requireAuth";
 
 const router: IRouter = Router();
 
@@ -33,7 +34,7 @@ const SYSTEM_PROMPT = `
   }
   `;
 
-router.post("/persona", async (req: Request, res: Response) => {
+router.post("/persona", requireAuth, async (req: Request, res: Response) => {
   const { notes } = req.body as { notes?: string };
 
   if (!notes || notes.trim().length === 0) {

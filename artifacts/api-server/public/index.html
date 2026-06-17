@@ -20,7 +20,6 @@
       --accent-glow: rgba(124,106,247,0.18);
       --text: #e8e8f0;
       --muted: #8888a8;
-      --tag-bg: #252536;
       --green: #4ade80;
       --amber: #fbbf24;
       --red: #f87171;
@@ -39,217 +38,178 @@
       padding: 48px 20px 80px;
     }
 
-    /* ── Password gate ─────────────────────────────── */
-    #gate {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 80vh;
-      width: 100%;
-    }
-
-    .gate-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px 36px;
-      width: 100%;
-      max-width: 380px;
-      text-align: center;
-    }
-
-    .lock-icon {
-      font-size: 36px;
-      margin-bottom: 16px;
-    }
-
-    .gate-card h2 {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .gate-card p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
-
-    .password-input {
-      width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      padding: 12px 14px;
-      outline: none;
-      transition: border-color .2s;
-      margin-bottom: 12px;
-    }
-
-    .password-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .gate-error {
-      font-size: 12px;
-      color: var(--red);
-      margin-bottom: 12px;
-      min-height: 16px;
-    }
-
-    /* ── Shared button ─────────────────────────────── */
-    button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 12px 24px;
-      cursor: pointer;
-      transition: opacity .15s, transform .1s;
-      width: 100%;
-    }
-
-    button:hover:not(:disabled) { opacity: .88; }
-    button:active:not(:disabled) { transform: scale(.97); }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-
-    /* ── Main app ──────────────────────────────────── */
-    #app { display: none; width: 100%; align-items: center; flex-direction: column; }
-
-    header {
-      text-align: center;
-      margin-bottom: 40px;
-      width: 100%;
-    }
+    /* ── Header ─────────────────────────── */
+    header { text-align: center; margin-bottom: 40px; width: 100%; }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-glow);
-      border: 1px solid var(--accent-soft);
-      color: #a89cf7;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 100px;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-glow); border: 1px solid var(--accent-soft);
+      color: #a89cf7; font-size: 11px; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 100px; margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: clamp(26px, 4vw, 38px); font-weight: 700; letter-spacing: -0.02em;
       background: linear-gradient(135deg, #e0dcff 0%, #a89cf7 60%, #7c6af7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 10px;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 10px;
     }
 
     header p { color: var(--muted); font-size: 15px; max-width: 440px; margin: 0 auto; line-height: 1.6; }
 
+    /* ── Top bar ─────────────────────────── */
     .top-bar {
-      display: flex;
-      justify-content: flex-end;
-      width: 100%;
-      max-width: 760px;
-      margin-bottom: 12px;
+      display: flex; justify-content: flex-end;
+      width: 100%; max-width: 760px; margin-bottom: 12px;
+      min-height: 32px;
     }
 
     .logout-btn {
-      width: auto;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-      padding: 6px 14px;
+      display: none;
+      align-items: center; gap: 6px;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 500; padding: 6px 14px;
+      border-radius: var(--radius-sm); cursor: pointer;
+      transition: color .15s, border-color .15s;
     }
 
     .logout-btn:hover { color: var(--text); border-color: var(--muted); }
 
+    /* ── Main card ───────────────────────── */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      width: 100%;
-      max-width: 760px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      width: 100%; max-width: 760px;
     }
 
     label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      display: block; font-size: 13px; font-weight: 600;
+      color: var(--muted); letter-spacing: .04em;
+      text-transform: uppercase; margin-bottom: 10px;
     }
 
+    /* Textarea wrapper for the lock overlay */
+    .textarea-wrap { position: relative; }
+
     textarea {
-      width: 100%;
-      min-height: 220px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      line-height: 1.7;
-      padding: 14px 16px;
-      resize: vertical;
-      outline: none;
+      width: 100%; min-height: 220px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.7;
+      padding: 14px 16px; resize: vertical; outline: none;
       transition: border-color .2s;
     }
 
     textarea::placeholder { color: #55556a; }
     textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
+    /* Overlay that sits on top of the textarea for unauthenticated users */
+    .textarea-lock {
+      position: absolute; inset: 0;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(15,15,19,0.55);
+      backdrop-filter: blur(2px);
+      transition: background .2s;
+      z-index: 2;
+    }
+
+    .textarea-lock:hover { background: rgba(15,15,19,0.45); }
+
+    .lock-hint {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 100px; padding: 8px 16px;
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      pointer-events: none;
+    }
+
+    .lock-hint .icon { font-size: 15px; }
+
     .hint { font-size: 12px; color: #55556a; margin-top: 8px; }
 
     .actions { margin-top: 20px; display: flex; justify-content: flex-end; }
 
-    .generate-btn { width: auto; }
+    button.generate-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+      border: none; border-radius: var(--radius-sm);
+      padding: 12px 24px; cursor: pointer;
+      transition: opacity .15s, transform .1s;
+    }
+
+    button.generate-btn:hover:not(:disabled) { opacity: .88; }
+    button.generate-btn:active:not(:disabled) { transform: scale(.97); }
+    button.generate-btn:disabled { opacity: .5; cursor: not-allowed; }
 
     .spinner {
       width: 16px; height: 16px;
-      border: 2px solid rgba(255,255,255,.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-      display: none;
+      border: 2px solid rgba(255,255,255,.3); border-top-color: #fff;
+      border-radius: 50%; animation: spin .7s linear infinite; display: none;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .error-box {
-      margin-top: 24px;
-      background: rgba(248,113,113,.08);
-      border: 1px solid rgba(248,113,113,.3);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      font-size: 13px;
-      color: var(--red);
-      display: none;
+      margin-top: 24px; background: rgba(248,113,113,.08);
+      border: 1px solid rgba(248,113,113,.3); border-radius: var(--radius-sm);
+      padding: 14px 16px; font-size: 13px; color: var(--red); display: none;
     }
 
-    /* ── Persona result ────────────────────────────── */
+    /* ── Password modal ──────────────────── */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100; animation: fadeIn .15s ease;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px 32px;
+      width: 100%; max-width: 360px; text-align: center;
+      animation: slideUp .2s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal .lock-icon { font-size: 34px; margin-bottom: 14px; }
+    .modal h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+
+    .modal input {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: 14px;
+      padding: 12px 14px; outline: none; transition: border-color .2s;
+      margin-bottom: 10px;
+    }
+
+    .modal input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+    .modal-error { font-size: 12px; color: var(--red); min-height: 16px; margin-bottom: 12px; }
+
+    .modal-btn {
+      width: 100%; background: var(--accent); color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+      border: none; border-radius: var(--radius-sm); padding: 12px;
+      cursor: pointer; transition: opacity .15s;
+    }
+
+    .modal-btn:hover { opacity: .88; }
+
+    /* ── Persona result ──────────────────── */
     #result { width: 100%; max-width: 760px; margin-top: 32px; display: none; animation: fadeUp .4s ease both; }
 
     @keyframes fadeUp {
@@ -258,7 +218,6 @@
     }
 
     .persona-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-
     .persona-header { padding: 28px 28px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 20px; }
 
     .avatar {
@@ -274,7 +233,7 @@
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; letter-spacing: .04em; }
     .chip-archetype { background: var(--accent-glow); border: 1px solid var(--accent-soft); color: #a89cf7; }
-    .chip-tech { background: var(--tag-bg); border: 1px solid var(--border); color: var(--muted); }
+    .chip-tech { background: #252536; border: 1px solid var(--border); color: var(--muted); }
     .chip-tech.high   { color: var(--green); border-color: rgba(74,222,128,.3);  background: rgba(74,222,128,.08); }
     .chip-tech.medium { color: var(--amber); border-color: rgba(251,191,36,.3);  background: rgba(251,191,36,.08); }
     .chip-tech.low    { color: var(--red);   border-color: rgba(248,113,113,.3); background: rgba(248,113,113,.08); }
@@ -283,7 +242,6 @@
     @media (max-width: 540px) { .persona-body { grid-template-columns: 1fr; } }
 
     .section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; }
-
     .list-items { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .list-items li { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
     .list-items li::before { content: attr(data-dot); flex-shrink: 0; margin-top: 2px; }
@@ -303,113 +261,137 @@
 </head>
 <body>
 
-<!-- Password gate -->
-<div id="gate">
-  <div class="gate-card">
+<!-- ── Password modal ─────────────────────────── -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
     <div class="lock-icon">🔒</div>
-    <h2>Private Access</h2>
-    <p>This tool is password protected. Enter the password to continue.</p>
-    <input
-      class="password-input"
-      id="passwordInput"
-      type="password"
-      placeholder="Enter password"
-      autocomplete="current-password"
-    />
-    <div class="gate-error" id="gateError"></div>
-    <button onclick="submitPassword()">Unlock</button>
+    <h2>Owner Access Required</h2>
+    <p>This feature is restricted. Enter the password to unlock the generator.</p>
+    <input type="password" id="passwordInput" placeholder="Enter password" autocomplete="current-password" />
+    <div class="modal-error" id="modalError"></div>
+    <button class="modal-btn" onclick="submitPassword()">Unlock</button>
   </div>
 </div>
 
-<!-- Main app (hidden until authenticated) -->
-<div id="app">
-  <header>
-    <div class="badge">✦ Powered by GPT-4o</div>
-    <h1>User Persona Generator</h1>
-    <p>Paste raw interview notes and get a structured UX persona in seconds.</p>
-  </header>
+<!-- ── App ───────────────────────────────────── -->
+<header>
+  <div class="badge">✦ Powered by GPT-4o</div>
+  <h1>User Persona Generator</h1>
+  <p>Paste raw interview notes and get a structured UX persona in seconds.</p>
+</header>
 
-  <div class="top-bar">
-    <button class="logout-btn" onclick="logout()">Log out</button>
-  </div>
+<div class="top-bar">
+  <button class="logout-btn" id="logoutBtn" onclick="logout()">Log out</button>
+</div>
 
-  <div class="card">
-    <label for="notes">Interview Notes</label>
+<div class="card">
+  <label for="notes">Interview Notes</label>
+  <div class="textarea-wrap">
     <textarea
       id="notes"
-      placeholder="Paste your raw interview transcript, notes, or observations here…&#10;&#10;e.g. &quot;Sarah is 34, works as a product manager at a mid-size SaaS company. She mentioned she's constantly juggling multiple tools and wishes there was one place to see everything. She said 'I spend more time copying data between apps than actually doing my job.' She's comfortable with tech but gets frustrated when tools change their UI without warning…&quot;"
+      placeholder="Paste your raw interview transcript, notes, or observations here…&#10;&#10;e.g. &quot;Sarah is 34, works as a product manager at a mid-size SaaS company. She mentioned she's constantly juggling multiple tools and wishes there was one place to see everything. She said 'I spend more time copying data between apps than actually doing my job.'&quot;"
     ></textarea>
-    <p class="hint">Tip: the more detail you provide, the richer the persona.</p>
-    <div class="actions">
-      <button class="generate-btn" id="generateBtn" onclick="generate()">
-        <div class="spinner" id="spinner"></div>
-        <span id="btnText">Generate Persona</span>
-      </button>
+    <!-- Shown only when not authenticated -->
+    <div class="textarea-lock" id="textareaLock" onclick="openModal()">
+      <div class="lock-hint">
+        <span class="icon">🔒</span>
+        Click to unlock and start typing
+      </div>
     </div>
-    <div class="error-box" id="errorBox"></div>
   </div>
+  <p class="hint">Tip: the more detail you provide, the richer the persona.</p>
+  <div class="actions">
+    <button class="generate-btn" id="generateBtn" onclick="handleGenerate()">
+      <div class="spinner" id="spinner"></div>
+      <span id="btnText">Generate Persona</span>
+    </button>
+  </div>
+  <div class="error-box" id="errorBox"></div>
+</div>
 
-  <div id="result">
-    <div class="persona-card">
-      <div class="persona-header">
-        <div class="avatar" id="avatar"></div>
-        <div class="persona-meta">
-          <h2 id="pName"></h2>
-          <div class="role-location" id="pRoleLocation"></div>
-          <div class="chips">
-            <span class="chip chip-archetype" id="pArchetype"></span>
-            <span class="chip chip-tech" id="pTechComfort"></span>
-          </div>
+<div id="result">
+  <div class="persona-card">
+    <div class="persona-header">
+      <div class="avatar" id="avatar"></div>
+      <div class="persona-meta">
+        <h2 id="pName"></h2>
+        <div class="role-location" id="pRoleLocation"></div>
+        <div class="chips">
+          <span class="chip chip-archetype" id="pArchetype"></span>
+          <span class="chip chip-tech" id="pTechComfort"></span>
         </div>
       </div>
-      <div class="persona-body">
-        <div>
-          <div class="section-title">Goals</div>
-          <ul class="list-items goals" id="pGoals"></ul>
-        </div>
-        <div>
-          <div class="section-title">Frustrations</div>
-          <ul class="list-items frustrations" id="pFrustrations"></ul>
-        </div>
-        <div>
-          <div class="section-title">Behaviours</div>
-          <ul class="list-items behaviours" id="pBehaviours"></ul>
-        </div>
-        <div class="quote-section">
-          <div class="section-title">Memorable Quote</div>
-          <div class="quote-text" id="pQuote"></div>
-        </div>
-      </div>
-      <details class="raw-json-toggle">
-        <summary>View raw JSON</summary>
-        <pre id="pRaw"></pre>
-      </details>
     </div>
+    <div class="persona-body">
+      <div>
+        <div class="section-title">Goals</div>
+        <ul class="list-items goals" id="pGoals"></ul>
+      </div>
+      <div>
+        <div class="section-title">Frustrations</div>
+        <ul class="list-items frustrations" id="pFrustrations"></ul>
+      </div>
+      <div>
+        <div class="section-title">Behaviours</div>
+        <ul class="list-items behaviours" id="pBehaviours"></ul>
+      </div>
+      <div class="quote-section">
+        <div class="section-title">Memorable Quote</div>
+        <div class="quote-text" id="pQuote"></div>
+      </div>
+    </div>
+    <details class="raw-json-toggle">
+      <summary>View raw JSON</summary>
+      <pre id="pRaw"></pre>
+    </details>
   </div>
 </div>
 
 <script>
-  // ── Auth ────────────────────────────────────────────
-  async function checkAuth() {
-    const res = await fetch('/api/persona', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ notes: '' }) });
-    // 401 = not authenticated, 400 = authenticated (empty notes error)
-    return res.status !== 401;
-  }
+  let authed = false;
+  let pendingGenerate = false;
 
+  // ── On load: silently check if already authenticated ──
   async function init() {
-    const authed = await checkAuth();
-    if (authed) showApp();
+    const res = await fetch('/api/persona', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ notes: '' }),
+    });
+    if (res.status !== 401) setAuthed(true);
   }
 
-  function showApp() {
-    document.getElementById('gate').style.display = 'none';
-    const app = document.getElementById('app');
-    app.style.display = 'flex';
+  function setAuthed(value) {
+    authed = value;
+    document.getElementById('textareaLock').style.display = value ? 'none' : 'flex';
+    document.getElementById('logoutBtn').style.display = value ? 'flex' : 'none';
   }
+
+  // ── Modal ─────────────────────────────────────────────
+  function openModal() {
+    document.getElementById('modalBackdrop').classList.add('open');
+    document.getElementById('modalError').textContent = '';
+    document.getElementById('passwordInput').value = '';
+    setTimeout(() => document.getElementById('passwordInput').focus(), 50);
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('modalBackdrop').addEventListener('click', e => {
+    if (e.target === document.getElementById('modalBackdrop')) closeModal();
+  });
+
+  document.getElementById('passwordInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') submitPassword();
+    if (e.key === 'Escape') closeModal();
+  });
 
   async function submitPassword() {
     const password = document.getElementById('passwordInput').value;
-    const errEl = document.getElementById('gateError');
+    const errEl = document.getElementById('modalError');
     errEl.textContent = '';
 
     if (!password) { errEl.textContent = 'Please enter the password.'; return; }
@@ -421,7 +403,9 @@
     });
 
     if (res.ok) {
-      showApp();
+      setAuthed(true);
+      closeModal();
+      if (pendingGenerate) { pendingGenerate = false; generate(); }
     } else {
       errEl.textContent = 'Incorrect password. Try again.';
       document.getElementById('passwordInput').value = '';
@@ -431,16 +415,20 @@
 
   async function logout() {
     await fetch('/api/auth/logout', { method: 'POST' });
-    location.reload();
+    setAuthed(false);
+    document.getElementById('result').style.display = 'none';
   }
 
-  document.getElementById('passwordInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') submitPassword();
-  });
+  // ── Generate ──────────────────────────────────────────
+  function handleGenerate() {
+    if (!authed) {
+      pendingGenerate = true;
+      openModal();
+      return;
+    }
+    generate();
+  }
 
-  init();
-
-  // ── Persona generation ──────────────────────────────
   async function generate() {
     const notes = document.getElementById('notes').value.trim();
     const btn = document.getElementById('generateBtn');
@@ -465,7 +453,12 @@
         body: JSON.stringify({ notes }),
       });
 
-      if (res.status === 401) { location.reload(); return; }
+      if (res.status === 401) {
+        setAuthed(false);
+        pendingGenerate = true;
+        openModal();
+        return;
+      }
 
       const data = await res.json();
       if (!res.ok) { showError(data.error || 'Something went wrong. Please try again.'); return; }
@@ -513,8 +506,10 @@
   }
 
   document.addEventListener('keydown', e => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') generate();
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && authed) generate();
   });
+
+  init();
 </script>
 </body>
 </html>
